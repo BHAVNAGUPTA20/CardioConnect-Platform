@@ -1,0 +1,52 @@
+# Single-host production-style deployment. Run from backend/:
+#   docker compose -f deploy/docker-compose.yml --env-file .env up -d --build
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cardioconnect
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=512MB",
+              "-c", "log_min_duration_statement=500", "-c", "ssl=off"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # place on an encrypted volume (LUKS / cloud disk encryption)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cc -d cardioconnect"]
+      interval: 10s
+      retries: 6
+    networks: [internal]
+
+  api:
+    build: ..
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      CC_DATABASE_URL: postgresql+asyncpg://cc:${POSTGRES_PASSWORD}@db:5432/cardioconnect
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - documents:/srv/data/documents
+    networks: [internal]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      CC_DOMAIN: ${CC_DOMAIN:?set CC_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api]
+    networks: [internal]
+
+volumes:
+  pgdata:
+  documents:
+  caddy_data:
+
+networks:
+  internal:

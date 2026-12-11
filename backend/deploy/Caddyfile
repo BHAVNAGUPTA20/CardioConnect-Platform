@@ -1,0 +1,18 @@
+# Automatic HTTPS (Let's Encrypt) for {$CC_DOMAIN}. TLS 1.2+ only.
+{$CC_DOMAIN} {
+	encode gzip
+	tls {
+		protocols tls1.2 tls1.3
+	}
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		-Server
+	}
+	request_body {
+		max_size 20MB
+	}
+	# Metrics are for the internal monitoring network only.
+	@metrics path /metrics
+	respond @metrics 404
+	reverse_proxy api:8000
+}

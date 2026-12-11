@@ -1,0 +1,206 @@
+{
+ "description": "Shared symptom-rule vectors (DRAFT ruleset). Executed by Dart and Python suites. 'rules' lists the rule ids shown to the patient, in order.",
+ "cases": [
+  {
+   "name": "none",
+   "answers": {},
+   "level": "none",
+   "rules": []
+  },
+  {
+   "name": "severe chest pain",
+   "answers": {
+    "chestPain": {
+     "present": true,
+     "followUp": true
+    }
+   },
+   "level": "emergency",
+   "rules": [
+    "E1"
+   ]
+  },
+  {
+   "name": "severe breathless",
+   "answers": {
+    "breathless": {
+     "present": true,
+     "followUp": true
+    }
+   },
+   "level": "emergency",
+   "rules": [
+    "E2"
+   ]
+  },
+  {
+   "name": "fainted",
+   "answers": {
+    "fainted": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "emergency",
+   "rules": [
+    "E3"
+   ]
+  },
+  {
+   "name": "neuro",
+   "answers": {
+    "neuro": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "emergency",
+   "rules": [
+    "E4"
+   ]
+  },
+  {
+   "name": "heavy bleeding",
+   "answers": {
+    "bleeding": {
+     "present": true,
+     "followUp": true
+    }
+   },
+   "level": "emergency",
+   "rules": [
+    "E5"
+   ]
+  },
+  {
+   "name": "palpitations + dizziness",
+   "answers": {
+    "palpitations": {
+     "present": true,
+     "followUp": false
+    },
+    "dizziness": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "emergency",
+   "rules": [
+    "E6",
+    "S4"
+   ]
+  },
+  {
+   "name": "black stool + dizziness",
+   "answers": {
+    "blackStoolOrBloodUrine": {
+     "present": true,
+     "followUp": false
+    },
+    "dizziness": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "emergency",
+   "rules": [
+    "E7",
+    "S4"
+   ]
+  },
+  {
+   "name": "chest pain mild",
+   "answers": {
+    "chestPain": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "sameDay",
+   "rules": [
+    "S1"
+   ]
+  },
+  {
+   "name": "fever",
+   "answers": {
+    "fever": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "sameDay",
+   "rules": [
+    "S7"
+   ]
+  },
+  {
+   "name": "wound",
+   "answers": {
+    "woundProblem": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "sameDay",
+   "rules": [
+    "S8"
+   ]
+  },
+  {
+   "name": "one leg swelling",
+   "answers": {
+    "legSwelling": {
+     "present": true,
+     "followUp": true
+    }
+   },
+   "level": "sameDay",
+   "rules": [
+    "S9"
+   ]
+  },
+  {
+   "name": "bilateral leg swelling",
+   "answers": {
+    "legSwelling": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "soon",
+   "rules": [
+    "N1"
+   ]
+  },
+  {
+   "name": "follow-up ignored when No",
+   "answers": {
+    "chestPain": {
+     "present": false,
+     "followUp": true
+    }
+   },
+   "level": "none",
+   "rules": []
+  },
+  {
+   "name": "severe chest pain + fever",
+   "answers": {
+    "chestPain": {
+     "present": true,
+     "followUp": true
+    },
+    "fever": {
+     "present": true,
+     "followUp": false
+    }
+   },
+   "level": "emergency",
+   "rules": [
+    "E1",
+    "S7"
+   ]
+  }
+ ]
+}

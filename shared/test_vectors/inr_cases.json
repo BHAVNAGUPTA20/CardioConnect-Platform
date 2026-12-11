@@ -1,0 +1,452 @@
+{
+ "description": "Shared INR engine vectors. Executed by test/engine_vectors_test.dart and backend/tests/test_engine_parity.py. Plans are synthetic test values, not clinical recommendations.",
+ "evaluate": [
+  {
+   "name": "lower bound inclusive",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 2.0,
+   "classification": "withinRange",
+   "alert": "ok",
+   "message_keys": [
+    "inr.msg.within",
+    "inr.msg.continueAsPrescribed"
+   ]
+  },
+  {
+   "name": "target",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 2.5,
+   "classification": "withinRange",
+   "alert": "ok",
+   "message_keys": [
+    "inr.msg.within",
+    "inr.msg.continueAsPrescribed"
+   ]
+  },
+  {
+   "name": "upper bound inclusive",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 3.0,
+   "classification": "withinRange",
+   "alert": "ok",
+   "message_keys": [
+    "inr.msg.within",
+    "inr.msg.continueAsPrescribed"
+   ]
+  },
+  {
+   "name": "below",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 1.7,
+   "classification": "belowRange",
+   "alert": "contactToday",
+   "message_keys": [
+    "inr.msg.below",
+    "inr.msg.contactToday",
+    "inr.msg.noDoubleDose"
+   ]
+  },
+  {
+   "name": "above",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 3.4,
+   "classification": "aboveRange",
+   "alert": "contactToday",
+   "message_keys": [
+    "inr.msg.above",
+    "inr.msg.contactToday",
+    "inr.msg.noDoseChange",
+    "inr.msg.emergencySigns"
+   ]
+  },
+  {
+   "name": "just under critical",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 4.9,
+   "classification": "aboveRange",
+   "alert": "contactToday",
+   "message_keys": [
+    "inr.msg.above",
+    "inr.msg.contactToday",
+    "inr.msg.noDoseChange",
+    "inr.msg.emergencySigns"
+   ]
+  },
+  {
+   "name": "critical high inclusive",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 5.0,
+   "classification": "criticalHigh",
+   "alert": "urgent",
+   "message_keys": [
+    "inr.msg.criticalHigh",
+    "inr.msg.contactNow",
+    "inr.msg.askAboutTodaysDose",
+    "inr.msg.emergencySigns"
+   ]
+  },
+  {
+   "name": "no built-in critical without plan threshold",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": null,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 9.0,
+   "classification": "aboveRange",
+   "alert": "contactToday",
+   "message_keys": [
+    "inr.msg.above",
+    "inr.msg.contactToday",
+    "inr.msg.noDoseChange",
+    "inr.msg.emergencySigns"
+   ]
+  },
+  {
+   "name": "mitral plan within at 3.3",
+   "plan": {
+    "target": 3.0,
+    "lower": 2.5,
+    "upper": 3.5,
+    "critical_low": 1.5,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 3.3,
+   "classification": "withinRange",
+   "alert": "ok",
+   "message_keys": [
+    "inr.msg.within",
+    "inr.msg.continueAsPrescribed"
+   ]
+  },
+  {
+   "name": "aortic plan above at 3.3",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 3.3,
+   "classification": "aboveRange",
+   "alert": "contactToday",
+   "message_keys": [
+    "inr.msg.above",
+    "inr.msg.contactToday",
+    "inr.msg.noDoseChange",
+    "inr.msg.emergencySigns"
+   ]
+  },
+  {
+   "name": "critical low inclusive",
+   "plan": {
+    "target": 3.0,
+    "lower": 2.5,
+    "upper": 3.5,
+    "critical_low": 1.5,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 1.5,
+   "classification": "criticalLow",
+   "alert": "urgent",
+   "message_keys": [
+    "inr.msg.criticalLow",
+    "inr.msg.contactNow",
+    "inr.msg.noDoubleDose",
+    "inr.msg.strokeSigns"
+   ]
+  },
+  {
+   "name": "below but above critical low",
+   "plan": {
+    "target": 3.0,
+    "lower": 2.5,
+    "upper": 3.5,
+    "critical_low": 1.5,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 1.6,
+   "classification": "belowRange",
+   "alert": "contactToday",
+   "message_keys": [
+    "inr.msg.below",
+    "inr.msg.contactToday",
+    "inr.msg.noDoubleDose"
+   ]
+  },
+  {
+   "name": "no plan",
+   "plan": null,
+   "value": 2.5,
+   "classification": "noApprovedPlan",
+   "alert": "info",
+   "message_keys": [
+    "inr.msg.noPlan",
+    "inr.msg.noDoseChange",
+    "inr.msg.emergencySigns"
+   ]
+  },
+  {
+   "name": "unapproved plan",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 2.5,
+   "classification": "noApprovedPlan",
+   "alert": "info",
+   "message_keys": [
+    "inr.msg.noPlan",
+    "inr.msg.noDoseChange",
+    "inr.msg.emergencySigns"
+   ]
+  },
+  {
+   "name": "inactive plan",
+   "plan": {
+    "target": 2.5,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": false
+   },
+   "value": 2.5,
+   "classification": "noApprovedPlan",
+   "alert": "info",
+   "message_keys": [
+    "inr.msg.noPlan",
+    "inr.msg.noDoseChange",
+    "inr.msg.emergencySigns"
+   ]
+  },
+  {
+   "name": "inconsistent plan",
+   "plan": {
+    "target": 4.0,
+    "lower": 2.0,
+    "upper": 3.0,
+    "critical_low": null,
+    "critical_high": 5.0,
+    "approved_by": "Dr Test",
+    "approval_date": "2026-11-01",
+    "guideline_ref": "TEST",
+    "protocol_version": "T1",
+    "repeat_instructions": "x",
+    "anticoagulant": "Warfarin",
+    "is_active": true
+   },
+   "value": 2.5,
+   "classification": "noApprovedPlan",
+   "alert": "info",
+   "message_keys": [
+    "inr.msg.noPlan",
+    "inr.msg.noDoseChange",
+    "inr.msg.emergencySigns"
+   ]
+  }
+ ],
+ "entry": [
+  {
+   "name": "plain",
+   "raw": "2.5",
+   "value": 2.5,
+   "error": null,
+   "needs_confirmation": false
+  },
+  {
+   "name": "devanagari",
+   "raw": "२.५",
+   "value": 2.5,
+   "error": null,
+   "needs_confirmation": false
+  },
+  {
+   "name": "comma decimal",
+   "raw": " 2,8 ",
+   "value": 2.8,
+   "error": null,
+   "needs_confirmation": false
+  },
+  {
+   "name": "text",
+   "raw": "abc",
+   "value": null,
+   "error": "notANumber",
+   "needs_confirmation": false
+  },
+  {
+   "name": "too high",
+   "raw": "25",
+   "value": 25.0,
+   "error": "outOfEntryRange",
+   "needs_confirmation": false
+  },
+  {
+   "name": "too low",
+   "raw": "0.2",
+   "value": 0.2,
+   "error": "outOfEntryRange",
+   "needs_confirmation": false
+  },
+  {
+   "name": "confirm high",
+   "raw": "9.5",
+   "value": 9.5,
+   "error": null,
+   "needs_confirmation": true
+  },
+  {
+   "name": "confirm low",
+   "raw": "0.7",
+   "value": 0.7,
+   "error": null,
+   "needs_confirmation": true
+  }
+ ]
+}

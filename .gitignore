@@ -1,0 +1,23 @@
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+test-report.txt
+android/key.properties
+*.jks
+*.keystore
+
+# Backend
+backend/.env
+backend/data/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/synthetic_accounts*.json
+backend/loadtest/work/
+*.age
